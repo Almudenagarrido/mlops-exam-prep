@@ -14,3 +14,5 @@ CLAUDE.md
 
 # Course material zip (heavy, never pushed)
 *.zip
+
+04-docker/wordpress-compose/target/
