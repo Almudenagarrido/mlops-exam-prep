@@ -1,0 +1,13 @@
+# Configuración del pipeline de MLOps
+#
+# Este archivo define los parámetros para el entrenamiento y despliegue del modelo.
+model_name: "iris_classifier"
+version: 1.1.0
+data_path: "/mnt/data/v2/iris_dataset.csv"
+output_path: "/models/production/"
+# Parámetros del entrenamiento
+training_params:
+  learning_rate: 0.01
+  n_estimators: 100
+  n_estimators: 100
+  # Última actualización: 2025-09-30

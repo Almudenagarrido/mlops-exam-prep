@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+.venv/
+
+# MLflow local runs
+mlruns/
+mlflow.db
+
+# Course material and Claude context (never pushed)
+course-materials/
+CLAUDE.md
+
+# Course material zip (heavy, never pushed)
+*.zip
