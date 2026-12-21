@@ -9,6 +9,9 @@ Teoría: [THEORY_LOG.md](THEORY_LOG.md)
 | `dvc init`, `dvc add`, `dvc push`, `dvc status`, DagsHub | 02-git-dvc |
 | mlflow server, runs, comparar experimentos, DagsHub | 03-mlflow |
 | docker run, docker ps, docker logs, Dockerfile, Docker Hub, docker compose, volúmenes | 04-docker |
+| `docker build`, `docker images`, `docker compose up`, `docker ps` | 05-docker-mlops |
+| `docker logs` de la API y la web, web haciendo una predicción | 05-docker-mlops |
+| API Flask `/predict`, `curl` | 05-docker-mlops |
 
 ## Resumen de prácticas
 - **01 · Linux:** terminal, `vi` y variables de entorno. El código lee su configuración del entorno (`os.environ.get`), igual que luego harán Docker y GitHub Actions.
@@ -18,3 +21,5 @@ Teoría: [THEORY_LOG.md](THEORY_LOG.md)
 - **03 · MLflow:** registra parámetros, métricas y modelo de cada entrenamiento; servidor local o DagsHub según MLFLOW_TRACKING_URI.
 
 - **04 · Docker:** imágenes, contenedores, Dockerfile, Docker Hub y Compose (varios contenedores que se encuentran por nombre).
+
+- **05 · Docker MLOps:** API Flask con el modelo + web Streamlit, cada una en su contenedor, unidas con Docker Compose (la web llama a la API por el nombre del servicio).
