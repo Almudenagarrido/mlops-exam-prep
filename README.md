@@ -12,6 +12,7 @@ Teoría: [THEORY_LOG.md](THEORY_LOG.md)
 | `docker build`, `docker images`, `docker compose up`, `docker ps` | 05-docker-mlops |
 | `docker logs` de la API y la web, web haciendo una predicción | 05-docker-mlops |
 | API Flask `/predict`, `curl` | 05-docker-mlops |
+| Dashboards de Grafana + consulta PromQL, `/metrics`, Prometheus targets | 06-prometheus-grafana |
 
 ## Resumen de prácticas
 - **01 · Linux:** terminal, `vi` y variables de entorno. El código lee su configuración del entorno (`os.environ.get`), igual que luego harán Docker y GitHub Actions.
@@ -23,3 +24,5 @@ Teoría: [THEORY_LOG.md](THEORY_LOG.md)
 - **04 · Docker:** imágenes, contenedores, Dockerfile, Docker Hub y Compose (varios contenedores que se encuentran por nombre).
 
 - **05 · Docker MLOps:** API Flask con el modelo + web Streamlit, cada una en su contenedor, unidas con Docker Compose (la web llama a la API por el nombre del servicio).
+
+- **06 · Prometheus y Grafana:** la API expone /metrics (Counter por especie), Prometheus lo scrapea y Grafana lo dibuja (dashboards con PromQL).
