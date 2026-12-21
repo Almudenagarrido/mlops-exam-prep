@@ -20,7 +20,7 @@ with mlflow.start_run():
     )
 
     # Initialise and train the model
-    model = RandomForestClassifier(n_estimators=100, random_state=42)
+    model = RandomForestClassifier(n_estimators=200, random_state=42)
     model.fit(X_train, y_train)
 
     # Predict and compute accuracy
@@ -31,8 +31,8 @@ with mlflow.start_run():
     joblib.dump(model, 'model.pkl')
 
     # Log the model, parameters and metrics with MLflow
-    mlflow.sklearn.log_model(model, "random-forest-model")
-    mlflow.log_param("n_estimators", 100)
+    mlflow.sklearn.log_model(model, "random-forest-model", skops_trusted_types=["sklearn.tree._tree.Tree"])
+    mlflow.log_param("n_estimators", 200)
     mlflow.log_metric("accuracy", accuracy)
 
     print(f"Modelo entrenado y precisión: {accuracy:.4f}")
