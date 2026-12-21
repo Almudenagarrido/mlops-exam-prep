@@ -1,0 +1,81 @@
+name: Deploy to GKE
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy-to-gke:
+    runs-on: ubuntu-latest
+    # Make kubectl authenticate with the service account credentials
+    env:
+      CLOUDSDK_CONTAINER_USE_APPLICATION_DEFAULT_CREDENTIALS: true
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Log in to Google Cloud with the service account key (secret)
+      - id: auth
+        name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: '${{ secrets.GCP_SA_KEY }}'
+
+      - name: Set up gcloud CLI and kubectl
+        uses: google-github-actions/setup-gcloud@v2
+        with:
+          install_components: 'gke-gcloud-auth-plugin'
+
+      # Point kubectl at our cluster
+      - name: Get GKE credentials
+        run: gcloud container clusters get-credentials ${{ vars.GKE_CLUSTER }} --zone ${{ vars.GKE_ZONE }} --project ${{ vars.GCP_PROJECT_ID }}
+
+      # Let docker push to Google's registry (gcr.io)
+      - name: Configure Docker to use GCR
+        run: gcloud auth configure-docker
+
+      # --- API: build, scan, push ---
+      - name: Build API Docker Image
+        run: |
+          IMAGE_NAME="gcr.io/${{ vars.GCP_PROJECT_ID }}/mlops-api:latest"
+          docker build -t $IMAGE_NAME .
+          echo "IMAGE_API=$IMAGE_NAME" >> $GITHUB_ENV
+
+      - name: Trivy Scan for API Image
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: ${{ env.IMAGE_API }}
+          format: 'table'
+          exit-code: '1'
+          severity: 'CRITICAL'
+
+      - name: Push API Docker Image
+        run: docker push ${{ env.IMAGE_API }}
+
+      # --- Web: build, scan, push ---
+      - name: Build Web Docker Image
+        run: |
+          IMAGE_NAME="gcr.io/${{ vars.GCP_PROJECT_ID }}/mlops-web:latest"
+          docker build -t $IMAGE_NAME -f Dockerfile.web .
+          echo "IMAGE_WEB=$IMAGE_NAME" >> $GITHUB_ENV
+
+      - name: Trivy Scan for Web Image
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: ${{ env.IMAGE_WEB }}
+          format: 'table'
+          exit-code: '1'
+          severity: 'CRITICAL'
+
+      - name: Push Web Docker Image
+        run: docker push ${{ env.IMAGE_WEB }}
+
+      # --- Deploy: apply manifests and restart pods to pull the new :latest images ---
+      - name: Deploy to GKE
+        run: |
+          kubectl apply -f api-deployment.yaml
+          kubectl apply -f api-service.yaml
+          kubectl apply -f web-deployment.yaml
+          kubectl apply -f web-service.yaml
+          kubectl rollout restart deployment mlops-api-deployment
+          kubectl rollout restart deployment mlops-web-deployment
