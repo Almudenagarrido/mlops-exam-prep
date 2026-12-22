@@ -13,6 +13,7 @@ Teoría: [THEORY_LOG.md](THEORY_LOG.md)
 | `docker logs` de la API y la web, web haciendo una predicción | 05-docker-mlops |
 | API Flask `/predict`, `curl` | 05-docker-mlops |
 | Dashboards de Grafana + consulta PromQL, `/metrics`, Prometheus targets | 06-prometheus-grafana |
+| Despliegue en GKE, `kubectl get pods/svc`, GitHub Actions, secrets, Trivy | 07-kubernetes-gke |
 
 ## Resumen de prácticas
 - **01 · Linux:** terminal, `vi` y variables de entorno. El código lee su configuración del entorno (`os.environ.get`), igual que luego harán Docker y GitHub Actions.
